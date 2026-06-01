@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StrattonScales - AI Infrastructure for Luxury Real Estate</title>
+    <meta name="description" content="Never miss a luxury lead again. StrattonScales automates lead capture, follow-ups, and content for high-end real estate agents. Discover your AI advantage.">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #fff;
+        }
+
+        header {
+            background: #000;
+            color: #fff;
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #2979C8;
+        }
+
+        nav {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #2979C8;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #000 0%, #1a1a1a 100%);
+            color: #fff;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            color: #ccc;
+        }
+
+        .cta-button {
+            background: #2979C8;
+            color: #fff;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .cta-button:hover {
+            background: #1e5a9e;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .section {
+            padding: 3rem 2rem;
+        }
+
+        .section h2 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            color: #000;
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .product-card {
+            background: #f9f9f9;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .product-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #2979C8;
+        }
+
+        .product-card .price {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #000;
+            margin-bottom: 1rem;
+        }
+
+        .product-card ul {
+            list-style: none;
+            text-align: left;
+            margin-bottom: 1.5rem;
+        }
+
+        .product-card li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .product-card li:last-child {
+            border-bottom: none;
+        }
+
+        .product-card li:before {
+            content: "✓ ";
+            color: #2979C8;
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+
+        .why-us {
+            background: #f5f5f5;
+            padding: 3rem 2rem;
+        }
+
+        .why-us-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .why-us h2 {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .why-us p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        .faq {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq h2 {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .faq-item {
+            margin-bottom: 1.5rem;
+            border: 1px solid #e0e0e0;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            background: #f9f9f9;
+            padding: 1rem;
+            cursor: pointer;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+        }
+
+        .faq-question:hover {
+            background: #f0f0f0;
+        }
+
+        .faq-answer {
+            padding: 1rem;
+            display: none;
+            background: #fff;
+            color: #555;
+            line-height: 1.8;
+        }
+
+        .faq-answer.active {
+            display: block;
+        }
+
+        .typeform-container {
+            max-width: 800px;
+            margin: 2rem auto;
+            background: #f9f9f9;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .typeform-container iframe {
+            width: 100%;
+            height: 600px;
+            border: none;
+        }
+
+        footer {
+            background: #000;
+            color: #fff;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .social-links {
+            margin: 1rem 0;
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+        }
+
+        .social-links a {
+            color: #2979C8;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: #fff;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            nav {
+                gap: 1rem;
+                font-size: 0.85rem;
+            }
+
+            .products {
+                grid-template-columns: 1fr;
+            }
+
+            .typeform-container iframe {
+                height: 500px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <div class="logo">StrattonScales</div>
+            <nav>
+                <a href="#products">Products</a>
+                <a href="#why-us">Why Us</a>
+                <a href="#faq">FAQ</a>
+                <a href="#book-call">Book a Call</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Never Miss a Luxury Lead Again</h1>
+            <p>AI infrastructure that captures every inquiry 24/7, automates follow-ups, and builds your authority.</p>
+            <a href="#book-call" class="cta-button">Book a Discovery Call</a>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="section" id="products">
+        <h2>Our Products</h2>
+        <div class="products">
+            <!-- Core Tier -->
+            <div class="product-card">
+                <h3>Core</h3>
+                <div class="price">$1,500/mo</div>
+                <ul>
+                    <li>AI Receptionist</li>
+                    <li>24/7 Lead Capture</li>
+                    <li>Inquiry Qualification</li>
+                    <li>Callback Booking</li>
+                    <li>HubSpot Integration</li>
+                </ul>
+                <p style="color: #666; font-size: 0.9rem;">Perfect for agents who want to capture every lead.</p>
+            </div>
+
+            <!-- Scale Tier -->
+            <div class="product-card">
+                <h3>Scale</h3>
+                <div class="price">$2,500/mo</div>
+                <ul>
+                    <li>Everything in Core</li>
+                    <li>AI Follow-Up System</li>
+                    <li>Automated Email Sequences</li>
+                    <li>Lead Nurturing</li>
+                    <li>Pipeline Management</li>
+                </ul>
+                <p style="color: #666; font-size: 0.9rem;">For agents ready to automate their entire pipeline.</p>
+            </div>
+
+            <!-- Elite Tier -->
+            <div class="product-card">
+                <h3>Elite</h3>
+                <div class="price">$4,000/mo</div>
+                <ul>
+                    <li>Everything in Scale</li>
+                    <li>AI Lead Scoring</li>
+                    <li>Priority Lead Ranking</li>
+                    <li>Daily Reports</li>
+                    <li>Priority Support</li>
+                    <li>Quarterly Strategy Calls</li>
+                </ul>
+                <p style="color: #666; font-size: 0.9rem;">Complete infrastructure for maximum revenue.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Us Section -->
+    <section class="why-us" id="why-us">
+        <div class="why-us-content">
+            <h2>Why StrattonScales</h2>
+            <p><strong>We provide the infrastructure. You provide the expertise.</strong></p>
+            <p>One missed luxury lead = $25,000-$50,000 lost commission. Our AI infrastructure ensures you never miss another opportunity. We handle the technology. You focus on closing deals.</p>
+            <p>Every lead is captured, qualified, and prioritized automatically. Your follow-ups are personalized and timely. Your authority is built through consistent, professional content. You wake up to a ranked list of hot leads ready to call.</p>
+            <p>This isn't about replacing you. It's about amplifying you.</p>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section" id="faq">
+        <div class="faq">
+            <h2>Frequently Asked Questions</h2>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>How does the AI Receptionist work?</span>
+                    <span>+</span>
+                </div>
+                <div class="faq-answer">
+                    The AI Receptionist runs behind your business 24/7. When a buyer calls or emails, it answers instantly, asks qualifying questions, and books a callback with you. All their information flows directly to your CRM. You wake up to qualified leads ready to call.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>What if I already have a system?</span>
+                    <span>+</span>
+                </div>
+                <div class="faq-answer">
+                    StrattonScales integrates with your existing tools. We work with HubSpot, your email, your phone system. We enhance what you have, not replace it. Most agents see immediate results within the first week.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>How much will this cost me?</span>
+                    <span>+</span>
+                </div>
+                <div class="faq-answer">
+                    One extra lead per month pays for itself. Most of our agents see 2-5 extra qualified leads per month. That's $50,000-$250,000 in additional revenue. The ROI is immediate.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>Can I cancel anytime?</span>
+                    <span>+</span>
+                </div>
+                <div class="faq-answer">
+                    Yes. No long-term contracts. Month-to-month. But once you see the results, you won't want to cancel.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>How long does setup take?</span>
+                    <span>+</span>
+                </div>
+                <div class="faq-answer">
+                    Setup takes 1-2 hours. We handle everything. Your AI Receptionist is live and capturing leads within 24 hours.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>What if I have questions?</span>
+                    <span>+</span>
+                </div>
+                <div class="faq-answer">
+                    We're here to help. Email us, call us, or book a time to chat. We respond within 24 hours. Elite tier members get priority support and quarterly strategy calls.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Typeform Section -->
+    <section class="section" id="book-call">
+        <h2>Ready to Get Started?</h2>
+        <p style="text-align: center; margin-bottom: 2rem; color: #666;">Book a discovery call and let's discuss how StrattonScales can help you capture more leads and close more deals.</p>
+        <div class="typeform-container">
+            <iframe src="https://form.typeform.com/to/vAEht00Z" frameborder="0" allow="camera; microphone; autoplay; encrypted-media;" allowfullscreen></iframe>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2026 StrattonScales. All rights reserved.</p>
+            <div class="social-links">
+                <a href="https://www.tiktok.com/@strattonscales" target="_blank">TikTok</a>
+                <a href="https://www.instagram.com/strattonscales/?hl=en" target="_blank">Instagram</a>
+                <a href="https://www.facebook.com/profile.php?id=61589296375697" target="_blank">Facebook</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // FAQ Toggle
+        const faqItems = document.querySelectorAll('.faq-item');
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            const answer = item.querySelector('.faq-answer');
+            
+            question.addEventListener('click', () => {
+                answer.classList.toggle('active');
+                const toggle = question.querySelector('span:last-child');
+                toggle.textContent = answer.classList.contains('active') ? '−' : '+';
+            });
+        });
+
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
